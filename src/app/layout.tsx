@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono} from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { aboutMe } from "@/data/aboutme";
 import { customMetadata } from "@/data/title-description";
 import AnalyticsWrapper from "@/components/AnalyticsWrapper";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 // Optimize font loading
 const geistSans = Geist({
@@ -20,7 +22,6 @@ const geistMono = Geist_Mono({
   preload: true,
 });
 
-
 // Separate viewport configuration
 export const viewport: Viewport = {
   width: 'device-width',
@@ -31,7 +32,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: customMetadata.title || aboutMe.name,
   description: customMetadata.description || aboutMe.description,
-  keywords: ['Frontend Engineer', 'React.js', 'TypeScript', 'Web Development', 'Software Engineer' , 'Senior Frontend Engineer'],
+  keywords: ['Frontend Engineer', 'React.js', 'TypeScript', 'Web Development', 'Software Engineer', 'Senior Frontend Engineer'],
   authors: [{ name: aboutMe.name }],
   creator: aboutMe.name,
   publisher: aboutMe.name,
@@ -87,7 +88,7 @@ export const metadata: Metadata = {
   },
   manifest: 'manifest.json',
   verification: {
-    google: 'your-google-site-verification', // Add your Google Search Console verification code
+    google: 'your-google-site-verification',
   },
 };
 
@@ -97,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -105,22 +106,25 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <main className="">{children}</main>
-        <AnalyticsWrapper />
-        <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-[#FFFCF8]">
-          <div className="flex flex-row mx-auto max-w-7xl px-6 py-12 md:flex md:items-start md:justify-between ">
-            <div className="mb-4 text-sm text-neutral-600 dark:text-neutral-400">
-              <p>
-                © {new Date().getFullYear()} {aboutMe.name}.
-              </p>
-              {aboutMe.secretDescription && (
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-4">
-                  {aboutMe.secretDescription}
+        <ThemeProvider>
+          <ThemeToggle />
+          <main>{children}</main>
+          <AnalyticsWrapper />
+          <footer className="border-t border-border bg-background">
+            <div className="flex flex-row mx-auto max-w-7xl px-6 py-12 md:flex md:items-start md:justify-between">
+              <div className="mb-4 text-sm text-muted-foreground">
+                <p>
+                  © {new Date().getFullYear()} {aboutMe.name}.
                 </p>
-              )}
+                {aboutMe.secretDescription && (
+                  <p className="text-xs text-muted-foreground mt-4">
+                    {aboutMe.secretDescription}
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
-        </footer>
+          </footer>
+        </ThemeProvider>
       </body>
     </html>
   );

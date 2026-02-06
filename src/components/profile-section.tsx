@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   Github,
   Linkedin,
@@ -22,34 +25,39 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
   return (
     <div className="md:sticky top-12 flex flex-row-reverse md:flex-col gap-4 md:space-y-8">
       {aboutMe.imageUrl ? (
-        <div className="w-1/3 md:w-full flex-shrink-0">
+        <motion.div
+          className="w-1/3 md:w-full flex-shrink-0"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+        >
           <div className="relative max-h-[45vh] md:w-[65%] aspect-[3/4]">
             <Image
               src={aboutMe.imageUrl}
               alt={aboutMe.name}
               fill
               priority
-              className="object-cover rounded-xl"
+              className="object-cover rounded-xl grayscale-[20%] hover:grayscale-0 transition-all duration-500"
             />
           </div>
-        </div>
+        </motion.div>
       ) : null}
       <div className={`${aboutMe.imageUrl ? 'w-2/3' : 'w-full'} md:w-full`}>
-        <h1 className="font-serif text-3xl font-light tracking-wide mb-3">
+        <h1 className="font-serif text-4xl font-light tracking-wide mb-3 text-foreground">
           {aboutMe.name}
         </h1>
         {aboutMe.altName && (
-          <p className="text-zinc-600 text-md leading-relaxed tracking-wide mb-6">
+          <p className="text-muted-foreground text-md leading-relaxed tracking-wide mb-6">
             {aboutMe.altName}
           </p>
         )}
-        <p className="text-zinc-600 text-xs leading-relaxed tracking-wide uppercase mb-6">
+        <p className="text-muted-foreground text-xs leading-relaxed tracking-wide uppercase mb-6">
           {aboutMe.title}
           <br />
           {aboutMe.institutionUrl ? (
             <a
               href={aboutMe.institutionUrl}
-              className="hover:text-zinc-900 transition-colors duration-300"
+              className="hover:text-foreground transition-colors duration-300"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -63,7 +71,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
           {aboutMe.blogUrl && (
             <a
               href={aboutMe.blogUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors duration-300"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -77,7 +85,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
           {aboutMe.cvUrl && (
             <a
               href={aboutMe.cvUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors duration-300"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -92,7 +100,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
         <div className="space-y-2">
           <a
             href={`mailto:${aboutMe.email}`}
-            className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground transition-colors"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -104,7 +112,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               <br />
               <a
                 href={aboutMe.googleScholarUrl}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -118,7 +126,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               <br />
               <a
                 href={`https://twitter.com/${aboutMe.twitterUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -131,7 +139,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               <br />
               <a
                 href={`https://github.com/${aboutMe.githubUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -145,7 +153,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               <br />
               <a
                 href={`https://www.linkedin.com/in/${aboutMe.linkedinUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >

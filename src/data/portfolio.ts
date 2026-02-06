@@ -14,8 +14,7 @@ export const portfolioData: Portfolio[] = [
   //     "A modern and fully responsive website with a focus on excellent UI/UX.",
   //   technologies: ["React", "Tailwind CSS"],
   //   projectUrl: "https://brainwave-blue.vercel.app/",
-  //   imageUrl:
-  //     "/assets/images/carrent.webp",
+  //   imageUrl: "/assets/images/carrent.webp",
   //   codeUrl: "https://github.com/mrwick1/brainwave",
   // },
   // {
@@ -24,8 +23,7 @@ export const portfolioData: Portfolio[] = [
   //     "A stunning and fully responsive website designed for a financial client.",
   //   technologies: ["React", "Tailwind CSS"],
   //   projectUrl: "https://hoobank-sepia.vercel.app/",
-  //   imageUrl:
-  //     "/assets/images/jobit.webp",
+  //   imageUrl: "/assets/images/jobit.webp",
   //   codeUrl: "https://github.com/mrwick1/hoobank",
   // },
   // {
@@ -33,8 +31,7 @@ export const portfolioData: Portfolio[] = [
   //   description: "A clean and fully responsive website.",
   //   technologies: ["React", "CSS"],
   //   projectUrl: "https://open-ai-dun.vercel.app/",
-  //   imageUrl:
-  //     "/assets/images/tripguide.webp",
+  //   imageUrl: "/assets/images/tripguide.webp",
   //   codeUrl: "https://github.com/mrwick1/open-ai",
   // },
   // {
@@ -42,8 +39,7 @@ export const portfolioData: Portfolio[] = [
   //   description: "A modern Next.js website with engaging animations.",
   //   technologies: ["Next.js", "Tailwind CSS", "GSAP"],
   //   projectUrl: "https://glisten-ai-wheat.vercel.app/",
-  //   imageUrl:
-  //     "/assets/images/glisten.webp", 
+  //   imageUrl: "/assets/images/glisten.webp",
   //   codeUrl: "https://github.com/mrwick1/glisten-app",
   // },
 ];
